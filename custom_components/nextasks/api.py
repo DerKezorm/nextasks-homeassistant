@@ -80,6 +80,9 @@ class Me:
     features: tuple[str, ...]
     #: The spaces this token was given, as ``(id, name)``.
     spaces: tuple[tuple[str, str], ...] = ()
+    #: The account's id: it stays when the account is renamed. Empty from a
+    #: server that does not send it yet (nextasks before its account module).
+    id: str = ""
 
     @property
     def writes(self) -> bool:
@@ -97,6 +100,7 @@ class Me:
             spaces=tuple(
                 (str(item["id"]), str(item.get("name") or "")) for item in raw.get("spaces") or ()
             ),
+            id=str(raw["id"]) if raw.get("id") is not None else "",
         )
 
 

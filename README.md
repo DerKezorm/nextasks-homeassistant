@@ -49,6 +49,11 @@ Everyone who uses Home Assistant sees the lists of a connection: Home Assistant 
 lists. To keep your own tasks off the shared wall tablet, give them a token of their own and show their cards only to
 yourself (card visibility by user), and do not expose them to Assist.
 
+A connection belongs to the nextasks account by its id, not its username: when the account is renamed in nextasks,
+the connection keeps working, renewing its token still works, and adding it again makes no second one. Connections set
+up before take the id by themselves at their next start (nextasks with accounts by id, after 0.8.0); nothing needs to
+be set up again.
+
 **Options** (*Configure* on the integration): which lists to show, and for how many days completed tasks stay visible
 (7 by default, 0 for none). Lists of spaces you hid in nextasks are never shown.
 

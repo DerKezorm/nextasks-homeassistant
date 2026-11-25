@@ -6,6 +6,7 @@ from datetime import date, time
 from typing import Any
 
 import voluptuous as vol
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import (
     HomeAssistant,
@@ -23,12 +24,14 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
 from .api import (
+    Me,
     NextasksApiOffError,
     NextasksAuthError,
     NextasksClient,
     NextasksError,
     NextasksRefusedError,
 )
+from .config_flow import connection_id, is_legacy_id
 from .const import (
     ATTR_DUE_DATE,
     ATTR_DUE_TIME,
@@ -89,9 +92,31 @@ async def async_setup_entry(hass: HomeAssistant, entry: NextasksConfigEntry) -> 
     )
     coordinator = NextasksCoordinator(hass, entry, client)
     await coordinator.async_config_entry_first_refresh()
+    adopt_account_id(hass, entry, coordinator.data.me)
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_reload))
+    return True
+
+
+def adopt_account_id(hass: HomeAssistant, entry: ConfigEntry, me: Me) -> bool:
+    """An entry of 0.1.0 is named by the account's username; once the server
+    sends the account's id, it is named by that instead, so that a renamed
+    account keeps its entry ("renew token" still finds it, adding it again finds
+    it too). The stored token speaks for exactly this account, so whatever name
+    it has by now, the id is its own. Devices and entities hang on the entry,
+    not on this id: nothing is made twice. False when nothing changed."""
+    if not me.id or not is_legacy_id(entry.unique_id):
+        return False
+    new_id = connection_id(entry.data[CONF_URL], me)
+    if any(
+        other.entry_id != entry.entry_id and other.unique_id == new_id
+        for other in hass.config_entries.async_entries(DOMAIN)
+    ):
+        # The same connection twice (possible before): the other one has the id
+        # already; this one keeps its old one rather than taking that one too.
+        return False
+    hass.config_entries.async_update_entry(entry, unique_id=new_id)
     return True
 
 
