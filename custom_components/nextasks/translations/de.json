@@ -3,10 +3,10 @@
     "step": {
       "user": {
         "title": "nextasks verbinden",
-        "description": "Lege in nextasks unter Mein Konto → Verbindungen einen Schlüssel an. Wähle die Bereiche, die Home Assistant sehen darf, und „Lesen und schreiben“, wenn die Listen hier bearbeitbar sein sollen.",
+        "description": "Lege in nextasks unter Mein Konto → Verbindungen → API-Schlüssel einen neuen API-Schlüssel an. Wähle die Bereiche, die Home Assistant sehen darf, und „Lesen und schreiben“, wenn die Listen hier bearbeitbar sein sollen.",
         "data": {
           "url": "Adresse",
-          "token": "Schlüssel"
+          "token": "API-Schlüssel"
         },
         "data_description": {
           "url": "Die Adresse, mit der du nextasks im Browser öffnest, ohne Pfad.",
@@ -14,16 +14,16 @@
         }
       },
       "reauth_confirm": {
-        "title": "Neuer Schlüssel für {title}",
-        "description": "Der Schlüssel für {url} funktioniert nicht mehr: abgelaufen, gesperrt oder gelöscht. Lege unter Mein Konto → Verbindungen einen neuen für dasselbe Konto an.",
+        "title": "Neuer API-Schlüssel für {title}",
+        "description": "Der API-Schlüssel für {url} funktioniert nicht mehr: abgelaufen, gesperrt oder gelöscht. Lege unter Mein Konto → Verbindungen → API-Schlüssel einen neuen für dasselbe Konto an.",
         "data": {
-          "token": "Schlüssel"
+          "token": "API-Schlüssel"
         }
       }
     },
     "error": {
       "invalid_auth": "nextasks kennt diesen Schlüssel nicht, oder er ist abgelaufen.",
-      "api_off": "API-Schlüssel sind auf diesem Server ausgeschaltet. Der Betreiber schaltet sie unter Einstellungen → Server → API ein.",
+      "api_off": "API-Schlüssel sind auf diesem Server ausgeschaltet. Der Betreiber schaltet sie unter Einstellungen → Server → Allgemein → Schnittstellen ein.",
       "cannot_connect": "nextasks ist unter dieser Adresse nicht erreichbar.",
       "unknown": "nextasks hat unerwartet geantwortet."
     },

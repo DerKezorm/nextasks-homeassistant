@@ -16,7 +16,7 @@ Home Assistant: every list becomes a to-do list, and the day's numbers become se
   Overdue, today and upcoming carry the tasks behind the number as an attribute, handy for wall tablets.
 - **An action, `nextasks.create_task`,** for what a to-do list cannot carry: priority, bookmark, tags, a link, a due
   time. It answers with the new task's id and link.
-- **Several connections.** Add one token for the family's space and another for your own, and show each to whom it
+- **Several connections.** Add one API key for the family's space and another for your own, and show each to whom it
   concerns.
 
 ## What Home Assistant cannot show
@@ -38,19 +38,19 @@ By hand: copy `custom_components/nextasks` into your Home Assistant's `custom_co
 
 ## Set up
 
-1. In nextasks, the operator switches API tokens on under **Settings → Server → API**.
-2. Under **My account → Connections**, make a token. Pick the spaces Home Assistant may see, and **Read and write** if
-   the lists should be editable from Home Assistant. A token runs out after 90 days unless you pick otherwise; Home
-   Assistant then asks for a new one.
+1. In nextasks, the operator switches the interface on under **Settings → Server → General → Interfaces**.
+2. Under **My account → Connections → API keys**, make a new API key. Pick the spaces Home Assistant may see, and
+   **Read and write** if the lists should be editable from Home Assistant. A key runs out after 90 days unless you
+   pick otherwise; Home Assistant then asks for a new one.
 3. In Home Assistant: **Settings → Devices & services → Add integration → nextasks**, then enter the address you open
-   nextasks with and the token.
+   nextasks with and the API key.
 
 Everyone who uses Home Assistant sees the lists of a connection: Home Assistant has no per-person rights for to-do
-lists. To keep your own tasks off the shared wall tablet, give them a token of their own and show their cards only to
+lists. To keep your own tasks off the shared wall tablet, give them an API key of their own and show their cards only to
 yourself (card visibility by user), and do not expose them to Assist.
 
 A connection belongs to the nextasks account by its id, not its username: when the account is renamed in nextasks,
-the connection keeps working, renewing its token still works, and adding it again makes no second one. Connections set
+the connection keeps working, renewing its API key still works, and adding it again makes no second one. Connections set
 up before take the id by themselves at their next start (nextasks with accounts by id, after 0.8.0); nothing needs to
 be set up again.
 

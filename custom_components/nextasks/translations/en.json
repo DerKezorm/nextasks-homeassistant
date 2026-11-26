@@ -3,10 +3,10 @@
     "step": {
       "user": {
         "title": "Connect nextasks",
-        "description": "Make a token in nextasks under My account → Connections. Pick the spaces Home Assistant may see, and \"Read and write\" if lists should be editable here.",
+        "description": "Make an API key in nextasks under My account → Connections → API keys. Pick the spaces Home Assistant may see, and \"Read and write\" if lists should be editable here.",
         "data": {
           "url": "Address",
-          "token": "Token"
+          "token": "API key"
         },
         "data_description": {
           "url": "The address you open nextasks with in the browser, without a path.",
@@ -14,23 +14,23 @@
         }
       },
       "reauth_confirm": {
-        "title": "New token for {title}",
-        "description": "The token for {url} no longer works: it ran out, or it was blocked or deleted. Make a new one for the same account under My account → Connections.",
+        "title": "New API key for {title}",
+        "description": "The API key for {url} no longer works: it ran out, or it was blocked or deleted. Make a new one for the same account under My account → Connections → API keys.",
         "data": {
-          "token": "Token"
+          "token": "API key"
         }
       }
     },
     "error": {
-      "invalid_auth": "nextasks does not know this token, or it ran out.",
-      "api_off": "API tokens are switched off on this server. The operator switches them on under Settings → Server → API.",
+      "invalid_auth": "nextasks does not know this API key, or it ran out.",
+      "api_off": "API keys are switched off on this server. The operator switches them on under Settings → Server → General → Interfaces.",
       "cannot_connect": "nextasks cannot be reached at this address.",
       "unknown": "nextasks gave an answer that was not expected."
     },
     "abort": {
-      "already_configured": "A token for the same account and the same spaces is already set up.",
-      "reauth_successful": "The new token works.",
-      "wrong_account": "This token belongs to another account. Make one for the account this connection was set up with."
+      "already_configured": "An API key for the same account and the same spaces is already set up.",
+      "reauth_successful": "The new API key works.",
+      "wrong_account": "This API key belongs to another account. Make one for the account this connection was set up with."
     }
   },
   "options": {
@@ -72,10 +72,10 @@
   },
   "exceptions": {
     "token_invalid": {
-      "message": "The nextasks token no longer works. Enter a new one."
+      "message": "The nextasks API key no longer works. Enter a new one."
     },
     "api_off": {
-      "message": "API tokens are switched off on the nextasks server."
+      "message": "API keys are switched off on the nextasks server."
     },
     "cannot_connect": {
       "message": "nextasks cannot be reached: {error}"
