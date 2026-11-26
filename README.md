@@ -39,9 +39,9 @@ By hand: copy `custom_components/nextasks` into your Home Assistant's `custom_co
 ## Set up
 
 1. In nextasks, the operator switches the interface on under **Settings → Server → General → Interfaces**.
-2. Under **My account → Connections → API keys**, make a new API key. Pick the spaces Home Assistant may see, and
-   **Read and write** if the lists should be editable from Home Assistant. A key runs out after 90 days unless you
-   pick otherwise; Home Assistant then asks for a new one.
+2. Under **Settings → My account → Connections → API keys**, make a new API key. Pick the spaces Home Assistant may
+   see, and **Read and write** if the lists should be editable from Home Assistant. A key runs out after 90 days unless
+   you pick otherwise; Home Assistant then asks for a new one.
 3. In Home Assistant: **Settings → Devices & services → Add integration → nextasks**, then enter the address you open
    nextasks with and the API key.
 
