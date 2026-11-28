@@ -23,7 +23,7 @@
     },
     "error": {
       "invalid_auth": "nextasks kennt diesen Schlüssel nicht, oder er ist abgelaufen.",
-      "api_off": "API-Schlüssel sind auf diesem Server ausgeschaltet. Der Betreiber schaltet sie unter Einstellungen → Server → Allgemein → Schnittstellen ein.",
+      "api_off": "API-Schlüssel sind auf diesem Server ausgeschaltet. Der Betreiber schaltet sie unter Einstellungen → Server → Verbindungen → Schnittstellen ein.",
       "cannot_connect": "nextasks ist unter dieser Adresse nicht erreichbar.",
       "unknown": "nextasks hat unerwartet geantwortet."
     },

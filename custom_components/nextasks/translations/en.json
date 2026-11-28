@@ -23,7 +23,7 @@
     },
     "error": {
       "invalid_auth": "nextasks does not know this API key, or it ran out.",
-      "api_off": "API keys are switched off on this server. The operator switches them on under Settings → Server → General → Interfaces.",
+      "api_off": "API keys are switched off on this server. The operator switches them on under Settings → Server → Connections → Interfaces.",
       "cannot_connect": "nextasks cannot be reached at this address.",
       "unknown": "nextasks gave an answer that was not expected."
     },
